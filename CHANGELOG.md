@@ -1,5 +1,10 @@
 # Change log
 
+## [v0.2.2] - unreleased
+
+### Changed
+* Change to relax unicode-display_width version constraint to allow 3.x release
+
 ## [v0.2.1] - 2021-03-09
 
 ### Changed
@@ -65,6 +70,7 @@
 
 * Initial implementation and release
 
+[v0.2.2]: https://github.com/piotrmurach/strings/compare/v0.2.1...v0.2.2
 [v0.2.1]: https://github.com/piotrmurach/strings/compare/v0.2.0...v0.2.1
 [v0.2.0]: https://github.com/piotrmurach/strings/compare/v0.1.8...v0.2.0
 [v0.1.8]: https://github.com/piotrmurach/strings/compare/v0.1.7...v0.1.8
