@@ -146,7 +146,7 @@ module Strings
           next
         elsif !matched_reset # ansi without reset
           matched_reset = false
-          new_stack << ansi # keep the ansi
+          new_stack << [ansi[0], 0] # keep the ansi, re-opened at the start of the next line
           next if ansi[1] == length
           if output.end_with?(NEWLINE)
             output.insert(-2, ansi_reset)

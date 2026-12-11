@@ -60,6 +60,9 @@ RSpec.describe "#insert_ansi" do
     val = Strings::Wrap.insert_ansi(text, stack)
 
     expect(val).to eq("\e[32mone\e[0m")
-    expect(stack).to eq([["\e[33m", 3]])
+    # the unmatched code carries over to the next line, so it is re-opened
+    # at the start of that line (position 0) rather than keeping an index
+    # that is only valid for the current line
+    expect(stack).to eq([["\e[33m", 0]])
   end
 end
