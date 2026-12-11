@@ -186,6 +186,17 @@ RSpec.describe Strings::Wrap, ".wrap" do
       expect(val).to eq("\e[32mone\e[0m\e[33mtwo\e[0m")
     end
 
+    it "wraps a line with an ANSI style that stays open across the wrap" do
+      text = "#{"a" * 43}   \e[1m\e[35m aaaaaaa\e[0m  \e[1m\e[35m#{"a" * 31}"
+
+      val = Strings::Wrap.wrap(text, 62)
+
+      expect(val).to eq([
+        "#{"a" * 43}   \e[1m\e[35m aaaaaaa\e[0m  ",
+        "\e[35m\e[1m#{"a" * 31}\e[0m\e[0m"
+      ].join("\n"))
+    end
+
     xit "splits ANSI codes matching wrap width with space between codes" do
       str = "\e[32mone\e[0m \e[33mtwo\e[0m"
 

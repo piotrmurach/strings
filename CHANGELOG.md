@@ -1,5 +1,10 @@
 # Change log
 
+## [unreleased]
+
+### Fixed
+* Fix Strings::Wrap#wrap to stop raising IndexError when an ANSI style stays open across a wrap boundary
+
 ## [v0.2.1] - 2021-03-09
 
 ### Changed
